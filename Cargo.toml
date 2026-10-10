@@ -7,3 +7,5 @@ description = "sec-008/009/010: threat-model registry validator — every threat
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+organelle-manifest = { path = "../../organelles/crates/organelle-manifest" }
+organelle-host = { path = "../../organelles/crates/organelle-host" }

@@ -6,9 +6,11 @@
 //! mitigation, and a status — so "we have a threat model" stays a verifiable
 //! claim instead of prose.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize, Clone)]
+pub mod organelle;
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
 pub struct Threat {
     pub id: String,
     pub doc: String,
