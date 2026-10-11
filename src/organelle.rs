@@ -167,17 +167,17 @@ mod tests {
         let ctx = CallContext::new("threatmodel-test", vec![]);
 
         let list = host.call(&ctx, "tm", "list", serde_json::json!({})).expect("list call");
-        let count = list["count"].as_u64().expect("count");
+        let count = list.output["count"].as_u64().expect("count");
         assert!(count >= 20, "expected the full registry, got {count}");
 
         let stats = host.call(&ctx, "tm", "stats", serde_json::json!({})).expect("stats call");
-        assert_eq!(stats["total"].as_u64().unwrap(), count);
+        assert_eq!(stats.output["total"].as_u64().unwrap(), count);
 
-        let first_id = list["threats"][0]["id"].as_str().unwrap().to_string();
+        let first_id = list.output["threats"][0]["id"].as_str().unwrap().to_string();
         let one = host
             .call(&ctx, "tm", "get", serde_json::json!({"id": first_id}))
             .expect("get call");
-        assert_eq!(one["id"].as_str().unwrap(), first_id);
+        assert_eq!(one.output["id"].as_str().unwrap(), first_id);
 
         // unknown id -> clean failure, still receipted
         assert!(host
